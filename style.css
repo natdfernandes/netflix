@@ -1,0 +1,124 @@
+/* Base - inspirada no design Netflix */
+* {
+    box-sizing: border-box;
+    /* Define o modelo de caixa para incluir padding e border na largura/altura total */
+}
+
+body {
+    margin: 0;
+    /* Remove margens padrão do corpo da página */
+    min-height: 100vh;
+    /* Define altura mínima como 100% da altura da viewport */
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    /* Define a família de fontes, priorizando Helvetica Neue */
+    background-color: #141414;
+    /* Define cor de fundo escura, típica da Netflix */
+    color: #ffffff;
+    /* Define cor do texto como branco */
+    display: flex;
+    /* Usa flexbox para layout */
+    justify-content: center;
+    /* Centraliza horizontalmente o conteúdo */
+    align-items: center;
+    /* Centraliza verticalmente o conteúdo */
+}
+
+main {
+    width: min(95vw, 520px);
+    /* Define largura como 95% da viewport ou 520px, o que for menor */
+    padding: 2.5rem 1rem 3rem;
+    /* Define padding: topo 2.5rem, laterais 1rem, fundo 3rem */
+    text-align: center;
+    /* Centraliza o texto */
+}
+
+h1 {
+    margin: 0 0 1.6rem;
+    /* Remove margens laterais e topo, define margem inferior */
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    /* Define tamanho da fonte responsivo entre 1.8rem e 2.5rem */
+    letter-spacing: 0.06em;
+    /* Define espaçamento entre letras */
+    color: #ffffff;
+    /* Define cor do texto como branco */
+}
+
+.profiles {
+    margin: 0;
+    /* Remove margens */
+    padding: 0;
+    /* Remove padding */
+    list-style: none;
+    /* Remove marcadores de lista */
+    display: flex;
+    /* Usa flexbox para layout em linha */
+    justify-content: center;
+    /* Centraliza os itens horizontalmente */
+    gap: 1.1rem;
+    /* Define espaçamento entre itens */
+}
+
+.profile {
+    background: rgba(255, 255, 255, 0.08);
+    /* Define fundo semi-transparente branco */
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    /* Define borda fina semi-transparente */
+    border-radius: 0.7rem;
+    /* Define bordas arredondadas */
+    padding: 0.9rem;
+    /* Define padding interno */
+    cursor: pointer;
+    /* Define cursor como ponteiro ao passar o mouse */
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    /* Define transições suaves para transform, sombra e cor da borda */
+}
+
+.profile:hover,
+.profile:focus-within {
+    transform: translateY(-3px);
+    /* Move o elemento para cima no hover/foco */
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.45);
+    /* Adiciona sombra no hover/foco */
+    border-color: rgba(255, 255, 255, 0.5);
+    /* Muda cor da borda no hover/foco */
+}
+
+.profile img {
+    width: 100%;
+    /* Define largura como 100% do contêiner */
+    height: auto;
+    /* Mantém proporção da altura */
+    border-radius: 0.5rem;
+    /* Define bordas arredondadas */
+    margin-bottom: 0.7rem;
+    /* Define margem inferior */
+    object-fit: cover;
+    /* Corta a imagem para cobrir o espaço sem distorcer */
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    /* Define borda fina semi-transparente na imagem */
+}
+
+.profile p {
+    margin: 0;
+    /* Remove margens */
+    font-size: 1rem;
+    /* Define tamanho da fonte */
+    font-weight: 700;
+    /* Define peso da fonte como negrito */
+    color: #f5f5f1;
+    /* Define cor do texto */
+}
+
+@media (max-width: 450px) {
+
+    /* Media query para telas menores que 450px */
+    main {
+        padding: 1.6rem 0.6rem 2rem;
+        /* Reduz padding para telas pequenas */
+    }
+
+    .profiles {
+        gap: 0.85rem;
+        /* Reduz espaçamento entre perfis para telas pequenas */
+    }
+}
