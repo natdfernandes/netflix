@@ -39,8 +39,12 @@ h1 {
     /* Define tamanho da fonte responsivo entre 1.8rem e 2.5rem */
     letter-spacing: 0.06em;
     /* Define espaçamento entre letras */
-    color: #ffffff;
+    color: #c91c1c;
     /* Define cor do texto como branco */
+}
+
+p {
+    color: gray;
 }
 
 .profiles {
