@@ -75,7 +75,7 @@ p {
     /* Define cursor como ponteiro ao passar o mouse */
     transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     /* Define transições suaves para transform, sombra e cor da borda */
-    width: 160px;
+    min-width: 160px;
     /* Define largura fixa para tornar os cards maiores */
 }
 
@@ -90,9 +90,9 @@ p {
 }
 
 .profile img {
-    width: 100%;
+    width: 120px;
     /* Define largura como 100% do contêiner */
-    height: auto;
+    height: 120px;
     /* Mantém proporção da altura */
     border-radius: 0.5rem;
     /* Define bordas arredondadas */
@@ -169,7 +169,6 @@ p {
         margin-bottom: 0.5rem;
         /* Margem inferior menor na imagem */
     }
-}
 }
 
 .profile p {
