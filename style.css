@@ -208,6 +208,27 @@ p {
     /* Define cor do texto */
 }
 
+/* Estilos para o SVG do ícone de adicionar */
+.add-icon {
+    display: block;
+    width: 120px;
+    height: 120px;
+    border-radius: 0.5rem;
+    margin-bottom: 0.7rem;
+    transition: all 0.3s ease;
+}
+
+.add-icon rect {
+    fill: var(--profile-bg);
+    stroke: var(--border-color);
+    transition: fill 0.3s ease, stroke 0.3s ease;
+}
+
+.add-icon line {
+    stroke: var(--text-color);
+    transition: stroke 0.3s ease;
+}
+
 @media (max-width: 450px) {
 
     /* Media query para telas menores que 450px */
