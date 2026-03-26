@@ -1,3 +1,27 @@
+/* Variáveis de cores */
+:root {
+    --bg-color: #141414;
+    --text-color: #ffffff;
+    --secondary-text: #888888;
+    --border-color: rgba(255, 255, 255, 0.13);
+    --border-color-hover: rgba(255, 255, 255, 0.5);
+    --profile-bg: rgba(255, 255, 255, 0.08);
+    --accent-color: #c91c1c;
+    --shadow: rgba(0, 0, 0, 0.45);
+}
+
+/* Modo Light */
+body.light-mode {
+    --bg-color: #f5f5f5;
+    --text-color: #000000;
+    --secondary-text: #666666;
+    --border-color: rgba(0, 0, 0, 0.13);
+    --border-color-hover: rgba(0, 0, 0, 0.5);
+    --profile-bg: rgba(0, 0, 0, 0.08);
+    --accent-color: #c91c1c;
+    --shadow: rgba(0, 0, 0, 0.2);
+}
+
 /* Base - inspirada no design Netflix */
 * {
     box-sizing: border-box;
@@ -11,9 +35,9 @@ body {
     /* Define altura mínima como 100% da altura da viewport */
     font-family: "Helvetica Neue", Arial, sans-serif;
     /* Define a família de fontes, priorizando Helvetica Neue */
-    background-color: #141414;
+    background-color: var(--bg-color);
     /* Define cor de fundo escura, típica da Netflix */
-    color: #ffffff;
+    color: var(--text-color);
     /* Define cor do texto como branco */
     display: flex;
     /* Usa flexbox para layout */
@@ -21,6 +45,8 @@ body {
     /* Centraliza horizontalmente o conteúdo */
     align-items: center;
     /* Centraliza verticalmente o conteúdo */
+    transition: background-color 0.3s ease, color 0.3s ease;
+    /* Transição suave ao mudar tema */
 }
 
 main {
@@ -39,12 +65,12 @@ h1 {
     /* Define tamanho da fonte responsivo entre 1.8rem e 2.5rem */
     letter-spacing: 0.06em;
     /* Define espaçamento entre letras */
-    color: #c91c1c;
+    color: var(--accent-color);
     /* Define cor do texto como branco */
 }
 
 p {
-    color: gray;
+    color: var(--secondary-text);
 }
 
 .profiles {
@@ -63,9 +89,9 @@ p {
 }
 
 .profile {
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--profile-bg);
     /* Define fundo semi-transparente branco */
-    border: 1px solid rgba(255, 255, 255, 0.13);
+    border: 1px solid var(--border-color);
     /* Define borda fina semi-transparente */
     border-radius: 0.7rem;
     /* Define bordas arredondadas */
@@ -83,9 +109,9 @@ p {
 .profile:focus-within {
     transform: translateY(-3px);
     /* Move o elemento para cima no hover/foco */
-    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 12px 20px var(--shadow);
     /* Adiciona sombra no hover/foco */
-    border-color: rgba(255, 255, 255, 0.5);
+    border-color: var(--border-color-hover);
     /* Muda cor da borda no hover/foco */
 }
 
@@ -100,7 +126,7 @@ p {
     /* Define margem inferior */
     object-fit: cover;
     /* Corta a imagem para cobrir o espaço sem distorcer */
-    border: 2px solid rgba(255, 255, 255, 0.3);
+    border: 2px solid var(--border-color);
     /* Define borda fina semi-transparente na imagem */
 }
 
@@ -178,7 +204,7 @@ p {
     /* Define tamanho da fonte */
     font-weight: 700;
     /* Define peso da fonte como negrito */
-    color: #f5f5f1;
+    color: var(--text-color);
     /* Define cor do texto */
 }
 
@@ -194,4 +220,42 @@ p {
         gap: 0.85rem;
         /* Reduz espaçamento entre perfis para telas pequenas */
     }
+}
+
+/* Estilos do botão de alternância de tema */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--profile-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+    border-color: var(--border-color-hover);
+    box-shadow: 0 4px 12px var(--shadow);
+}
+
+.theme-toggle:active {
+    transform: scale(0.95);
+}
+
+.theme-icon {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.theme-toggle:hover .theme-icon {
+    transform: rotate(20deg);
 }
