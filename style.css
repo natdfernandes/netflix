@@ -71,6 +71,8 @@ h1 {
     /* Define cursor como ponteiro ao passar o mouse */
     transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     /* Define transições suaves para transform, sombra e cor da borda */
+    width: 160px;
+    /* Define largura fixa para tornar os cards maiores */
 }
 
 .profile:hover,
@@ -96,6 +98,74 @@ h1 {
     /* Corta a imagem para cobrir o espaço sem distorcer */
     border: 2px solid rgba(255, 255, 255, 0.3);
     /* Define borda fina semi-transparente na imagem */
+}
+
+/* Responsividade para tablets e dispositivos menores */
+@media (max-width: 768px) {
+    main {
+        width: min(90vw, 480px);
+        /* Reduz largura máxima para tablets */
+        padding: 2rem 1rem 2.5rem;
+        /* Ajusta padding */
+    }
+
+    h1 {
+        font-size: clamp(1.6rem, 5vw, 2.2rem);
+        /* Ajusta tamanho da fonte */
+        margin-bottom: 1.4rem;
+        /* Reduz margem inferior */
+    }
+
+    .profiles {
+        gap: 0.9rem;
+        /* Reduz gap entre perfis */
+        flex-wrap: wrap;
+        /* Permite quebra de linha se necessário */
+    }
+
+    .profile {
+        width: 140px;
+        /* Reduz largura dos perfis */
+        padding: 0.8rem;
+        /* Ajusta padding interno */
+    }
+}
+
+/* Responsividade para celulares */
+@media (max-width: 480px) {
+    main {
+        width: min(95vw, 400px);
+        /* Largura ainda menor para celulares */
+        padding: 1.5rem 0.5rem 2rem;
+        /* Reduz padding */
+    }
+
+    h1 {
+        font-size: 1.6rem;
+        /* Tamanho fixo menor para celulares */
+        margin-bottom: 1.2rem;
+        /* Margem inferior reduzida */
+    }
+
+    .profiles {
+        gap: 0.6rem;
+        /* Gap menor */
+        justify-content: space-around;
+        /* Distribui melhor em telas pequenas */
+    }
+
+    .profile {
+        width: 110px;
+        /* Largura ainda menor */
+        padding: 0.6rem;
+        /* Padding reduzido */
+    }
+
+    .profile img {
+        margin-bottom: 0.5rem;
+        /* Margem inferior menor na imagem */
+    }
+}
 }
 
 .profile p {
