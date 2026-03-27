@@ -197,6 +197,19 @@ p {
     }
 }
 
+.profile a {
+    text-decoration: none;
+    /* Remove underline dos links */
+    color: inherit;
+    /* Herda a cor do texto do elemento pai */
+    display: flex;
+    /* Usa flexbox para alinhar conteúdo */
+    flex-direction: column;
+    /* Organiza em coluna */
+    align-items: center;
+    /* Centraliza itens horizontalmente */
+}
+
 .profile p {
     margin: 0;
     /* Remove margens */
